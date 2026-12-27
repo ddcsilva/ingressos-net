@@ -1,0 +1,21 @@
+@model List<Ficha>
+@{
+    var pagina = ViewContext.RouteData.Values["controller"]?.ToString();
+    ViewData["Title"] = pagina;
+    var acao = pagina switch { "Atores" => "Novo ator", "Cinemas" => "Novo cinema", _ => "Novo produtor" };
+}
+<div class="titulo">
+    <h1>@pagina</h1>
+    <a asp-action="Criar" class="btn">＋ @acao</a>
+</div>
+@if (Model.Count == 0)
+{
+    <p>Nenhum cadastro por enquanto.</p>
+}
+@foreach (var registro in Model)
+{
+    <a class="registro" asp-action="Detalhes" asp-route-id="@registro.Id">
+        <span><strong>@registro.Nome</strong><br />@registro.Descricao</span>
+        <small>@registro.Filmes.Count @(registro.Filmes.Count == 1 ? "filme" : "filmes") ›</small>
+    </a>
+}

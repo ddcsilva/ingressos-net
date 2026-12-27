@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="750" viewBox="0 0 500 750">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#f6a340"/><stop offset="1" stop-color="#e35137"/></linearGradient>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H500V750H0Z"/>
+<circle cx="250" cy="308" r="180" fill="#fff99e"/><path fill="#9d2931" d="M0 400q125-40 250 0t250 0v20q-125 40-250 0t-250 0Z"/>
+<path fill="#9d2931" d="M0 431q125-40 250 0t250 0v20q-125 40-250 0t-250 0Z"/>
+<path fill="#9d2931" d="M0 462q125-40 250 0t250 0v20q-125 40-250 0t-250 0Z"/>
+<path fill="#9d2931" d="M0 493q125-40 250 0t250 0v20q-125 40-250 0t-250 0Z"/>
+<path fill="#9d2931" d="M0 524q125-40 250 0t250 0v20q-125 40-250 0t-250 0Z"/>
+<path fill="#9d2931" d="M0 555q125-40 250 0t250 0v20q-125 40-250 0t-250 0Z"/>
+<path fill="#9d2931" d="M0 586q125-40 250 0t250 0v20q-125 40-250 0t-250 0Z"/>
+<path fill="#9d2931" d="M0 617q125-40 250 0t250 0v20q-125 40-250 0t-250 0Z"/>
+<path fill="#9d2931" d="M0 648q125-40 250 0t250 0v20q-125 40-250 0t-250 0Z"/>
+<path fill="#9d2931" d="M0 679q125-40 250 0t250 0v20q-125 40-250 0t-250 0Z"/>
+<path fill="#9d2931" d="M0 710q125-40 250 0t250 0v20q-125 40-250 0t-250 0Z"/>
+<path fill="#9d2931" d="M0 741q125-40 250 0t250 0v20q-125 40-250 0t-250 0Z"/><text x="250" y="299" text-anchor="middle" font-size="87" fill="#bd2f23" textLength="267" lengthAdjust="spacingAndGlyphs" font-family="Arial, sans-serif" font-weight="bold" >SOL DE</text><text x="250" y="377" text-anchor="middle" font-size="87" fill="#bd2f23" textLength="255" lengthAdjust="spacingAndGlyphs" font-family="Arial, sans-serif" font-weight="bold" >JUNHO</text>
+<path filter="url(#grain)" opacity=".19" d="M0 0H500V750H0Z"/>
+</svg>

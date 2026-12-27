@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="750" viewBox="0 0 500 750">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#382777"/><stop offset="1" stop-color="#7647da"/></linearGradient>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H500V750H0Z"/>
+<circle cx="250" cy="351" r="130" stroke="white" stroke-width="9" fill="none"/><path d="M215 281l104 70-104 70Z" fill="white"/><text x="250" y="578" text-anchor="middle" font-size="39" fill="white" textLength="277" lengthAdjust="spacingAndGlyphs" font-family="Arial, sans-serif" font-weight="bold" >IngressosNet</text>
+<path filter="url(#grain)" opacity=".19" d="M0 0H500V750H0Z"/>
+</svg>

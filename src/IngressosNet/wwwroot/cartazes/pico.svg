@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="750" viewBox="0 0 500 750">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#164968"/><stop offset="0.5" stop-color="#87d8ed"/><stop offset="1" stop-color="#ffe6c1"/></linearGradient>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H500V750H0Z"/>
+<circle cx="359" cy="295" r="80" fill="#fff6ca"/><path fill="#eaf7fc" d="M0 490l218-285 191 219 91-68v400H0Z"/><path fill="#275473" d="M0 501l218-296-35 144 76-50-97 210 212-61 126-90v400H0Z"/><path fill="#10233e" d="M0 513l146-76 156 81 198-78v310H0Z"/><text x="250" y="659" text-anchor="middle" font-size="98" fill="white" textLength="402" lengthAdjust="spacingAndGlyphs" font-family="Arial, sans-serif" font-weight="bold" >PICO NORTE</text>
+<path filter="url(#grain)" opacity=".19" d="M0 0H500V750H0Z"/>
+</svg>

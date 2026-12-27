@@ -1,0 +1,38 @@
+@model Programacao
+@{
+    ViewData["Title"] = "Programação";
+    var abas = new[] { ("cartaz", "Em cartaz"), ("breve", "Em breve"), ("encerrados", "Encerrados"), ("todos", "Todos") };
+}
+<div class="titulo">
+    <h1>Programação</h1>
+    <a class="btn" asp-action="Criar"><span aria-hidden="true">＋</span> Novo filme</a>
+</div>
+<div class="filtros">
+    @foreach (var (valor, texto) in abas)
+    {
+        <a asp-action="Index" asp-route-filtro="@valor" asp-route-busca="@Model.Busca"
+           aria-current="@(Model.Filtro == valor ? "true" : null)">@texto</a>
+    }
+</div>
+@if (!string.IsNullOrEmpty(Model.Busca))
+{
+    <p>Resultados de “@Model.Busca” · <a asp-action="Index">Limpar busca</a></p>
+}
+@if (Model.Filmes.Count == 0)
+{
+    <p>Nenhum filme encontrado. <a asp-action="Index" asp-route-filtro="todos">Ver todos os filmes</a></p>
+}
+<div class="grade">
+    @foreach (var filme in Model.Filmes)
+    {
+        <a class="filme" asp-action="Detalhes" asp-route-id="@filme.Id">
+            <img class="poster" src="@filme.UrlDaImagem" alt="" data-fallback="/cartazes/padrao.svg" />
+            <div class="linha"><h2>@filme.Nome</h2><strong>@filme.Preco.ToString("C")</strong></div>
+            <div class="meta">@filme.Categoria.Titulo() · @filme.Cinema.Nome</div>
+            @if (!filme.EmCartaz(DateTime.Today))
+            {
+                <small>@(filme.DataDeLancamento > DateTime.Today ? $"Estreia em {filme.DataDeLancamento:dd/MM/yyyy}" : "Exibição encerrada")</small>
+            }
+        </a>
+    }
+</div>

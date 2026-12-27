@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="750" viewBox="0 0 500 750">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#f79cad"/><stop offset="1" stop-color="#e5474b"/></linearGradient>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H500V750H0Z"/>
+<circle cx="250" cy="450" r="218" fill="#110e29"/><circle cx="250" cy="450" r="90" fill="none" stroke="#634064"/>
+<circle cx="250" cy="450" r="99" fill="none" stroke="#634064"/>
+<circle cx="250" cy="450" r="108" fill="none" stroke="#634064"/>
+<circle cx="250" cy="450" r="117" fill="none" stroke="#634064"/>
+<circle cx="250" cy="450" r="126" fill="none" stroke="#634064"/>
+<circle cx="250" cy="450" r="135" fill="none" stroke="#634064"/>
+<circle cx="250" cy="450" r="144" fill="none" stroke="#634064"/>
+<circle cx="250" cy="450" r="153" fill="none" stroke="#634064"/>
+<circle cx="250" cy="450" r="162" fill="none" stroke="#634064"/>
+<circle cx="250" cy="450" r="171" fill="none" stroke="#634064"/>
+<circle cx="250" cy="450" r="180" fill="none" stroke="#634064"/>
+<circle cx="250" cy="450" r="189" fill="none" stroke="#634064"/>
+<circle cx="250" cy="450" r="198" fill="none" stroke="#634064"/>
+<circle cx="250" cy="450" r="207" fill="none" stroke="#634064"/><circle cx="250" cy="450" r="80" fill="#ffc243"/><circle cx="250" cy="450" r="10"/><text x="250" y="159" text-anchor="middle" font-size="133" fill="#1f1438" textLength="402" lengthAdjust="spacingAndGlyphs" font-family="Arial, sans-serif" font-weight="bold" >LADO B</text>
+<path filter="url(#grain)" opacity=".19" d="M0 0H500V750H0Z"/>
+</svg>

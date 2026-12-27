@@ -26,6 +26,11 @@ public class IngressosNetContext(DbContextOptions<IngressosNetContext> options) 
             .WithMany(f => f.AtoresFilmes)
             .HasForeignKey(af => af.FilmeId);
 
+        modelBuilder.Entity<Filme>().HasOne(f => f.Cinema).WithMany(c => c.Filmes)
+            .OnDelete(DeleteBehavior.Restrict);
+        modelBuilder.Entity<Filme>().HasOne(f => f.Produtor).WithMany(p => p.Filmes)
+            .OnDelete(DeleteBehavior.Restrict);
+
         base.OnModelCreating(modelBuilder);
     }
 }

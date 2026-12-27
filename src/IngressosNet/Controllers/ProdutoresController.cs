@@ -1,16 +1,11 @@
-﻿using IngressosNet.Data;
-using Microsoft.AspNetCore.Mvc;
+using IngressosNet.Data;
+using IngressosNet.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace IngressosNet.Controllers;
 
-public class ProdutoresController(IngressosNetContext context) : Controller
+public class ProdutoresController(IngressosNetContext context) : PessoasController<Produtor>(context)
 {
-    private readonly IngressosNetContext _context = context;
-
-    public async Task<IActionResult> Index()
-    {
-        var produtores = await _context.Produtores.ToListAsync();
-        return View(produtores);
-    }
+    protected override IQueryable<Produtor> Consulta => Db.Produtores.Include(p => p.Filmes);
+    protected override IEnumerable<Filme> Filmes(Produtor pessoa) => pessoa.Filmes;
 }

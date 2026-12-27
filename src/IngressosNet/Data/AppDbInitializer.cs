@@ -1,312 +1,62 @@
-﻿using IngressosNet.Data;
 using IngressosNet.Models;
 using IngressosNet.Models.Enums;
 
-namespace eTickets.Data;
+namespace IngressosNet.Data;
 
-public class AppDbInitializer
+public static class AppDbInitializer
 {
-    public static void Seed(IApplicationBuilder applicationBuilder)
+    public static async Task SeedAsync(IngressosNetContext db)
     {
-        using var serviceScope = applicationBuilder.ApplicationServices.CreateScope();
-        var context = serviceScope.ServiceProvider.GetService<IngressosNetContext>();
+        if (db.Cinemas.Any() || db.Atores.Any() || db.Produtores.Any()) return;
 
-        if (context?.Database != null)
+        var luz = new Cinema { Nome = "Cine Luz", Descricao = "Um antigo teatro no centro, com duas salas e projeção em película." };
+        var prisma = new Cinema { Nome = "Cine Prisma", Descricao = "Três salas com som imersivo ao lado da estação central." };
+        var cais = new Cinema { Nome = "Cinema do Cais", Descricao = "Cinema de rua no porto, com sessões ao ar livre aos sábados." };
+        var ana = new Produtor { NomeCompleto = "Ana Lins", Biografia = "Produz ficção científica e curtas experimentais em Recife." };
+        var davi = new Produtor { NomeCompleto = "Davi Campos", Biografia = "Produtor de cinema independente e documentários sobre cidades brasileiras." };
+        var bia = new Produtor { NomeCompleto = "Bia Porto", Biografia = "Trabalha com animação, desenho de som e produção de longas." };
+        var ines = new Ator { NomeCompleto = "Inês Alves", Biografia = "Atriz e diretora de teatro. Estreou nas telas em uma comédia de estrada." };
+        var luiz = new Ator { NomeCompleto = "Luiz Prado", Biografia = "Ator, músico e dublador de filmes de animação." };
+        var lino = new Ator { NomeCompleto = "Lino Sá", Biografia = "Começou no circo e hoje atua em suspenses e filmes de ação." };
+        var clara = new Ator { NomeCompleto = "Clara Motta", Biografia = "Atriz de cinema e roteirista de curtas de ficção." };
+        var hoje = DateTime.Today;
+
+        void Filme(string titulo, string arte, ECategoriaFilme categoria, string sinopse,
+            decimal preco, int inicio, int fim, Cinema cinema, Produtor produtor, params Ator[] elenco)
         {
-            context.Database.EnsureCreated();
+            db.Filmes.Add(new Filme
+            {
+                Nome = titulo, UrlDaImagem = $"/cartazes/{arte}.svg", Categoria = categoria,
+                Sinopse = sinopse, Preco = preco, DataDeLancamento = hoje.AddDays(inicio),
+                DataDeEncerramento = hoje.AddDays(fim), Cinema = cinema, Produtor = produtor,
+                AtoresFilmes = elenco.Select(a => new AtorFilme { Ator = a }).ToList()
+            });
         }
 
-        // Cinema
-        if (context?.Cinemas != null && !context.Cinemas.Any())
-        {
-            context.Cinemas.AddRange(new List<Cinema>()
-                {
-                    new()
-                    {
-                        Nome = "Cinema 1",
-                        Logo = "http://dotnethow.net/images/cinemas/cinema-1.jpeg",
-                        Descricao = "Esta é a descrição do primeiro cinema"
-                    },
-                    new()
-                    {
-                        Nome = "Cinema 2",
-                        Logo = "http://dotnethow.net/images/cinemas/cinema-2.jpeg",
-                        Descricao = "Esta é a descrição do segundo cinema"
-                    },
-                    new()
-                    {
-                        Nome = "Cinema 3",
-                        Logo = "http://dotnethow.net/images/cinemas/cinema-3.jpeg",
-                        Descricao = "Esta é a descrição do terceiro cinema"
-                    },
-                    new()
-                    {
-                        Nome = "Cinema 4",
-                        Logo = "http://dotnethow.net/images/cinemas/cinema-4.jpeg",
-                        Descricao = "Esta é a descrição do quarto cinema"
-                    },
-                    new()
-                    {
-                        Nome = "Cinema 5",
-                        Logo = "http://dotnethow.net/images/cinemas/cinema-5.jpeg",
-                        Descricao = "Esta é a descrição do quinto cinema"
-                    },
-                });
-            context.SaveChanges();
-        }
-
-        // Atores
-        if (context?.Atores != null && !context.Atores.Any())
-        {
-            context.Atores.AddRange(new List<Ator>()
-                {
-                    new()
-                    {
-                        NomeCompleto = "Ator 1",
-                        Biografia = "Esta é a biografia do primeiro ator",
-                        FotoDoPerfil = "http://dotnethow.net/images/actors/actor-1.jpeg"
-
-                    },
-                    new()
-                    {
-                        NomeCompleto = "Ator 2",
-                        Biografia = "Esta é a biografia do segundo ator",
-                        FotoDoPerfil = "http://dotnethow.net/images/actors/actor-2.jpeg"
-                    },
-                    new()
-                    {
-                        NomeCompleto = "Ator 3",
-                        Biografia = "Esta é a biografia do segundo ator",
-                        FotoDoPerfil = "http://dotnethow.net/images/actors/actor-3.jpeg"
-                    },
-                    new()
-                    {
-                        NomeCompleto = "Ator 4",
-                        Biografia = "Esta é a biografia do segundo ator",
-                        FotoDoPerfil = "http://dotnethow.net/images/actors/actor-4.jpeg"
-                    },
-                    new()
-                    {
-                        NomeCompleto = "Ator 5",
-                        Biografia = "Esta é a biografia do segundo ator",
-                        FotoDoPerfil = "http://dotnethow.net/images/actors/actor-5.jpeg"
-                    }
-                });
-            context.SaveChanges();
-        }
-
-        // Produtores
-        if (context?.Produtores != null && !context.Produtores.Any())
-        {
-            context.Produtores.AddRange(new List<Produtor>()
-                {
-                    new()
-                    {
-                        NomeCompleto = "Produtor 1",
-                        Biografia = "Esta é a biografia do primeiro produtor",
-                        FotoDoPerfil = "http://dotnethow.net/images/producers/producer-1.jpeg"
-
-                    },
-                    new()
-                    {
-                        NomeCompleto = "Produtor 2",
-                        Biografia = "Esta é a biografia do segundo produtor",
-                        FotoDoPerfil = "http://dotnethow.net/images/producers/producer-2.jpeg"
-                    },
-                    new()
-                    {
-                        NomeCompleto = "Produtor 3",
-                        Biografia = "Esta é a biografia do segundo produtor",
-                        FotoDoPerfil = "http://dotnethow.net/images/producers/producer-3.jpeg"
-                    },
-                    new()
-                    {
-                        NomeCompleto = "Produtor 4",
-                        Biografia = "Esta é a biografia do segundo produtor",
-                        FotoDoPerfil = "http://dotnethow.net/images/producers/producer-4.jpeg"
-                    },
-                    new()
-                    {
-                        NomeCompleto = "Produtor 5",
-                        Biografia = "Esta é a biografia do segundo produtor",
-                        FotoDoPerfil = "http://dotnethow.net/images/producers/producer-5.jpeg"
-                    }
-                });
-            context.SaveChanges();
-        }
-        // Filmes
-        if (context?.Filmes != null && !context.Filmes.Any())
-        {
-            context.Filmes.AddRange(new List<Filme>()
-                {
-                    new()
-                    {
-                        Nome = "Life",
-                        Sinopse = "Este é a sinopse do filme Life",
-                        Preco = 39.50,
-                        UrlDaImagem = "http://dotnethow.net/images/movies/movie-3.jpeg",
-                        DataDeLancamento = DateTime.Now.AddDays(-10),
-                        DataDeEncerramento = DateTime.Now.AddDays(10),
-                        CinemaId = 3,
-                        ProdutorId = 3,
-                        Categoria = ECategoriaFilme.Documentario
-                    },
-                    new()
-                    {
-                        Nome = "The Shawshank Redemption",
-                        Sinopse = "Este é a sinopse do filme The Shawshank Redemption",
-                        Preco = 29.50,
-                        UrlDaImagem = "http://dotnethow.net/images/movies/movie-1.jpeg",
-                        DataDeLancamento = DateTime.Now,
-                        DataDeEncerramento = DateTime.Now.AddDays(3),
-                        CinemaId = 1,
-                        ProdutorId = 1,
-                        Categoria = ECategoriaFilme.Acao
-                    },
-                    new()
-                    {
-                        Nome = "Ghost",
-                        Sinopse = "Este é a sinopse do filme Ghost",
-                        Preco = 39.50,
-                        UrlDaImagem = "http://dotnethow.net/images/movies/movie-4.jpeg",
-                        DataDeLancamento = DateTime.Now,
-                        DataDeEncerramento = DateTime.Now.AddDays(7),
-                        CinemaId = 4,
-                        ProdutorId = 4,
-                        Categoria = ECategoriaFilme.Terror
-                    },
-                    new()
-                    {
-                        Nome = "Race",
-                        Sinopse = "Este é a sinonse do filme Race",
-                        Preco = 39.50,
-                        UrlDaImagem = "http://dotnethow.net/images/movies/movie-6.jpeg",
-                        DataDeLancamento = DateTime.Now.AddDays(-10),
-                        DataDeEncerramento = DateTime.Now.AddDays(-5),
-                        CinemaId = 1,
-                        ProdutorId = 2,
-                        Categoria = ECategoriaFilme.Documentario
-                    },
-                    new()
-                    {
-                        Nome = "Scoob",
-                        Sinopse = "Este é a sinopse do filme Scoob",
-                        Preco = 39.50,
-                        UrlDaImagem = "http://dotnethow.net/images/movies/movie-7.jpeg",
-                        DataDeLancamento = DateTime.Now.AddDays(-10),
-                        DataDeEncerramento = DateTime.Now.AddDays(-2),
-                        CinemaId = 1,
-                        ProdutorId = 3,
-                        Categoria = ECategoriaFilme.Desenho
-                    },
-                    new()
-                    {
-                        Nome = "Cold Soles",
-                        Sinopse = "Este é a sinopse do filme Cold Soles",
-                        Preco = 39.50,
-                        UrlDaImagem = "http://dotnethow.net/images/movies/movie-8.jpeg",
-                        DataDeLancamento = DateTime.Now.AddDays(3),
-                        DataDeEncerramento = DateTime.Now.AddDays(20),
-                        CinemaId = 1,
-                        ProdutorId = 5,
-                        Categoria = ECategoriaFilme.Drama
-                    }
-                });
-            context.SaveChanges();
-        }
-        // Atores e Filmes
-        if (context?.AtoresFilmes != null && !context.AtoresFilmes.Any())
-        {
-            context.AtoresFilmes.AddRange(new List<AtorFilme>()
-                {
-                    new()
-                    {
-                        AtorId = 1,
-                        FilmeId = 1
-                    },
-                    new()
-                    {
-                        AtorId = 3,
-                        FilmeId = 1
-                    },
-
-                     new()
-                    {
-                        AtorId = 1,
-                        FilmeId = 2
-                    },
-                     new()
-                    {
-                        AtorId = 4,
-                        FilmeId = 2
-                    },
-                    new()
-                    {
-                        AtorId = 1,
-                        FilmeId = 3
-                    },
-                    new()
-                    {
-                        AtorId = 2,
-                        FilmeId = 3
-                    },
-                    new()
-                    {
-                        AtorId = 5,
-                        FilmeId = 3
-                    },
-                    new()
-                    {
-                        AtorId = 2,
-                        FilmeId = 4
-                    },
-                    new()
-                    {
-                        AtorId = 3,
-                        FilmeId = 4
-                    },
-                    new()
-                    {
-                        AtorId = 4,
-                        FilmeId = 4
-                    },
-                    new()
-                    {
-                        AtorId = 2,
-                        FilmeId = 5
-                    },
-                    new()
-                    {
-                        AtorId = 3,
-                        FilmeId = 5
-                    },
-                    new()
-                    {
-                        AtorId = 4,
-                        FilmeId = 5
-                    },
-                    new()
-                    {
-                        AtorId = 5,
-                        FilmeId = 5
-                    },
-                    new()
-                    {
-                        AtorId = 3,
-                        FilmeId = 6
-                    },
-                    new()
-                    {
-                        AtorId = 4,
-                        FilmeId = 6
-                    },
-                    new()
-                    {
-                        AtorId = 5,
-                        FilmeId = 6
-                    },
-                });
-            context.SaveChanges();
-        }
+        Filme("Órbita", "orbita", ECategoriaFilme.Ficcao,
+            "Na última volta antes de retornar à Terra, uma astronauta capta um pedido de socorro com a própria voz.",
+            32m, -3, 55, prisma, ana, clara, luiz);
+        Filme("Maré Alta", "mare", ECategoriaFilme.Drama,
+            "Duas irmãs voltam à vila onde cresceram para vender o barco da família. A maré lhes dá uma tarde para mudar de ideia.",
+            24.5m, -6, 48, cais, davi, ines, clara);
+        Filme("Desvio", "desvio", ECategoriaFilme.Suspense,
+            "Um motorista aceita uma última corrida pela serra. A cada curva, o passageiro descreve o que vai acontecer no próximo quilômetro.",
+            28m, -8, 40, luz, ana, lino, luiz);
+        Filme("O Jardim Azul", "jardim", ECategoriaFilme.Animacao,
+            "Uma pequena raposa encontra uma semente que só floresce à luz da lua e atravessa a floresta em busca de um lugar para plantá-la.",
+            22m, -12, 35, prisma, bia, luiz, ines);
+        Filme("Lado B", "lado-b", ECategoriaFilme.Comedia,
+            "Dois músicos precisam reunir a banda para um show. O problema é que cada um lembra de um repertório diferente.",
+            25m, 7, 67, luz, bia, lino, luiz);
+        Filme("Pico Norte", "pico", ECategoriaFilme.Acao,
+            "Ao ouvir um sinal de rádio no topo da montanha, uma guia refaz a rota de uma expedição desaparecida.",
+            30m, 14, 75, prisma, ana, ines, lino);
+        Filme("Sol de Junho", "sol", ECategoriaFilme.Documentario,
+            "Três gerações de artesãos preparam os barcos que vão cruzar o rio na manhã da festa de São João.",
+            20m, -55, -4, cais, davi, clara);
+        Filme("Insônia", "insonia", ECategoriaFilme.Terror,
+            "No apartamento em frente, uma janela se acende toda vez que Raul fecha os olhos.",
+            28m, -60, -10, luz, bia, lino, clara);
+        await db.SaveChangesAsync();
     }
 }

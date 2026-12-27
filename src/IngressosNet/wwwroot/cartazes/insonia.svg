@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="750" viewBox="0 0 500 750">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#18122a"/><stop offset="1" stop-color="#531531"/></linearGradient>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H500V750H0Z"/>
+<path fill="#0e0f19" d="M70 110h360v640H70Z"/><rect x="95" y="143" width="59" height="79" fill="#242033"/>
+<rect x="178" y="143" width="59" height="79" fill="#242033"/>
+<rect x="261" y="143" width="59" height="79" fill="#242033"/>
+<rect x="344" y="143" width="59" height="79" fill="#242033"/>
+<rect x="95" y="245" width="59" height="79" fill="#242033"/>
+<rect x="178" y="245" width="59" height="79" fill="#242033"/>
+<rect x="261" y="245" width="59" height="79" fill="#242033"/>
+<rect x="344" y="245" width="59" height="79" fill="#242033"/>
+<rect x="95" y="347" width="59" height="79" fill="#242033"/>
+<rect x="178" y="347" width="59" height="79" fill="#242033"/>
+<rect x="261" y="347" width="59" height="79" fill="#ffda61"/>
+<rect x="344" y="347" width="59" height="79" fill="#242033"/>
+<rect x="95" y="449" width="59" height="79" fill="#242033"/>
+<rect x="178" y="449" width="59" height="79" fill="#242033"/>
+<rect x="261" y="449" width="59" height="79" fill="#242033"/>
+<rect x="344" y="449" width="59" height="79" fill="#242033"/>
+<rect x="95" y="551" width="59" height="79" fill="#242033"/>
+<rect x="178" y="551" width="59" height="79" fill="#242033"/>
+<rect x="261" y="551" width="59" height="79" fill="#242033"/>
+<rect x="344" y="551" width="59" height="79" fill="#242033"/><text x="250" y="701" text-anchor="middle" font-size="63" fill="#ffda61" textLength="402" lengthAdjust="spacingAndGlyphs" font-family="Arial, sans-serif" font-weight="bold" >INSÔNIA</text>
+<path filter="url(#grain)" opacity=".19" d="M0 0H500V750H0Z"/>
+</svg>

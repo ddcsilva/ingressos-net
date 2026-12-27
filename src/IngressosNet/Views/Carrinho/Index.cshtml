@@ -1,0 +1,38 @@
+@model List<Item>
+@{
+    ViewData["Title"] = "Carrinho";
+}
+<h1>Carrinho</h1>
+@if (TempData["Confirmacao"] is string mensagem)
+{
+    <p role="status">@mensagem</p>
+}
+else if (Model.Count == 0)
+{
+    <p>Seu carrinho está vazio. Escolha um filme em cartaz para adicionar ingressos.</p>
+}
+@foreach (var item in Model)
+{
+    <div class="registro compra">
+        <div>
+            <a asp-controller="Filmes" asp-action="Detalhes" asp-route-id="@item.Filme.Id"><strong>@item.Filme.Nome</strong></a>
+            <div>@item.Filme.Cinema.Nome · @item.Filme.Preco.ToString("C") por ingresso</div>
+        </div>
+        <form class="quantidade" asp-action="Alterar" asp-route-id="@item.Filme.Id" method="post">
+            <button class="btn" name="quantidade" value="@(item.Quantidade - 1)" aria-label="Diminuir quantidade">−</button>
+            @item.Quantidade
+            <button class="btn" name="quantidade" value="@(item.Quantidade + 1)" disabled="@(item.Quantidade >= Carrinho.Limite)" aria-label="Aumentar quantidade">+</button>
+            <button class="perigo" name="quantidade" value="0">Remover</button>
+        </form>
+        <b>@item.Subtotal.ToString("C")</b>
+    </div>
+}
+@if (Model.Count > 0)
+{
+    <h2>Total de @Model.Sum(i => i.Subtotal).ToString("C")</h2>
+    <p>Esta simulação não gera cobrança nem reserva de lugar.</p>
+    <form asp-action="Finalizar" method="post" class="acoes">
+        <button class="primary">Simular compra</button>
+    </form>
+}
+<a asp-controller="Filmes" asp-action="Index">Voltar à programação</a>

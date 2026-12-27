@@ -1,0 +1,21 @@
+@model Ficha
+@{
+    var tipo = ViewContext.RouteData.Values["controller"]?.ToString() switch
+    {
+        "Cinemas" => "cinema", "Produtores" => "produtor", _ => "ator"
+    };
+    ViewData["Title"] = (Model.Id == 0 ? "Novo " : "Editar ") + tipo;
+}
+<div class="editor">
+    <h1>@ViewData["Title"]</h1>
+    <form class="campos" method="post" asp-action="@(Model.Id == 0 ? "Criar" : "Editar")" asp-route-id="@(Model.Id == 0 ? null : Model.Id)">
+        <div asp-validation-summary="All" role="alert"></div>
+        <label>Nome<input asp-for="Nome" minlength="3" maxlength="80" required /></label>
+        @if (tipo != "cinema")
+        {
+            <label>Foto de perfil (opcional)<input asp-for="FotoDoPerfil" type="url" placeholder="https://" /></label>
+        }
+        <label>@(tipo == "cinema" ? "Descrição" : "Biografia")<textarea asp-for="Descricao" rows="5" maxlength="1500" required></textarea></label>
+        <partial name="_Salvar" />
+    </form>
+</div>

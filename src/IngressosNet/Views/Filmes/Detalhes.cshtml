@@ -1,0 +1,47 @@
+@model Filme
+@{
+    ViewData["Title"] = Model.Nome;
+    var quantidade = Carrinho.Ler(Context.Session).GetValueOrDefault(Model.Id);
+}
+<a asp-action="Index">‹ Programação</a>
+<section class="detalhes">
+    <img class="poster" src="@Model.UrlDaImagem" alt="Cartaz de @Model.Nome" data-fallback="/cartazes/padrao.svg" />
+    <div>
+        <h1>@Model.Nome</h1>
+        <p class="meta">@Model.Categoria.Titulo() · @Model.DataDeLancamento.ToString("dd/MM/yyyy") a @Model.DataDeEncerramento.ToString("dd/MM/yyyy")</p>
+        <p>@Model.Sinopse</p>
+        <dl>
+            <dt>Cinema</dt><dd><a asp-controller="Cinemas" asp-action="Detalhes" asp-route-id="@Model.CinemaId">@Model.Cinema.Nome</a></dd>
+            <dt>Produção</dt><dd><a asp-controller="Produtores" asp-action="Detalhes" asp-route-id="@Model.ProdutorId">@Model.Produtor.NomeCompleto</a></dd>
+            @if (Model.AtoresFilmes.Count > 0)
+            {
+                <dt>Elenco</dt>
+                <dd class="links">
+                    @foreach (var af in Model.AtoresFilmes)
+                    {
+                        <a asp-controller="Atores" asp-action="Detalhes" asp-route-id="@af.AtorId">@af.Ator.NomeCompleto</a>
+                    }
+                </dd>
+            }
+        </dl>
+        @if (Model.EmCartaz(DateTime.Today))
+        {
+            <form asp-controller="Carrinho" asp-action="Alterar" asp-route-id="@Model.Id" method="post">
+                <input type="hidden" name="quantidade" value="@(quantidade + 1)" />
+                @if (quantidade < Carrinho.Limite)
+                {
+                    <button class="primary">Adicionar ao carrinho · @Model.Preco.ToString("C")</button>
+                }
+                else
+                {
+                    <a asp-controller="Carrinho" asp-action="Index">Limite atingido · Ver carrinho</a>
+                }
+            </form>
+        }
+        else
+        {
+            <p>@(Model.DataDeLancamento > DateTime.Today ? "Em breve" : "Exibição encerrada") · @Model.Preco.ToString("C")</p>
+        }
+        <partial name="_Acoes" model="Model.Id" />
+    </div>
+</section>

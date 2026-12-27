@@ -1,0 +1,17 @@
+@model Ficha
+@{
+    ViewData["Title"] = "Confirmar remoção";
+}
+<h1>Remover @Model.Nome?</h1>
+@if (Model.Filmes.Count > 0)
+{
+    <p>Antes de remover este cadastro, altere os filmes vinculados.</p>
+    <a asp-action="Detalhes" asp-route-id="@Model.Id">Ver filmes vinculados</a>
+}
+else
+{
+    <form class="acoes" asp-action="Remover" asp-route-id="@Model.Id" method="post">
+        <button class="primary excluir">Confirmar remoção</button>
+        <a asp-action="Detalhes" asp-route-id="@Model.Id">Cancelar</a>
+    </form>
+}

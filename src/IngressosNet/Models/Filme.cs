@@ -6,11 +6,12 @@ public sealed class Filme : Entity
 {
     public string Nome { get; set; } = string.Empty;
     public string Sinopse { get; set; } = string.Empty;
-    public double Preco { get; set; }
+    public decimal Preco { get; set; }
     public string UrlDaImagem { get; set; } = string.Empty;
     public DateTime DataDeLancamento { get; set; }
     public DateTime DataDeEncerramento { get; set; }
     public ECategoriaFilme Categoria { get; set; }
+    public bool EmCartaz(DateTime data) => DataDeLancamento.Date <= data.Date && data.Date <= DataDeEncerramento.Date;
 
     // Relacionamentos
     public List<AtorFilme> AtoresFilmes { get; set; } = [];

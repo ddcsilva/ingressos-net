@@ -1,16 +1,21 @@
-﻿using IngressosNet.Data;
-using Microsoft.AspNetCore.Mvc;
+using IngressosNet.Data;
+using IngressosNet.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace IngressosNet.Controllers;
 
-public class CinemasController(IngressosNetContext context) : Controller
+public class CinemasController(IngressosNetContext context) : CadastroController<Cinema>(context)
 {
-    private readonly IngressosNetContext _context = context;
+    protected override IQueryable<Cinema> Consulta => Db.Cinemas.Include(c => c.Filmes);
 
-    public async Task<IActionResult> Index()
+    protected override Ficha Ler(Cinema item) => new()
     {
-        var cinemas = await _context.Cinemas.ToListAsync();
-        return View(cinemas);
+        Id = item.Id, Nome = item.Nome, Descricao = item.Descricao, Filmes = item.Filmes
+    };
+
+    protected override void Aplicar(Cinema item, Ficha dados)
+    {
+        item.Nome = dados.Nome.Trim();
+        item.Descricao = dados.Descricao.Trim();
     }
 }

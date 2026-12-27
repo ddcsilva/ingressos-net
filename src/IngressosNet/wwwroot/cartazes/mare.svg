@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="750" viewBox="0 0 500 750">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#fbe4ad"/><stop offset="0.3333333333333333" stop-color="#f6b67b"/><stop offset="0.6666666666666666" stop-color="#f16b52"/><stop offset="1" stop-color="#e66754"/></linearGradient>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H500V750H0Z"/>
+
+<circle cx="313" cy="313" r="92" fill="#fff3be"/>
+<path fill="#c3785e" d="M0 285l47 4 21 24 85 16 34 37 79 18H0zm500 33-60 35-26 2-60 33h146Z"/>
+<path fill="#154d54" d="M0 326l79 17 36 37 62 14H0Z"/>
+<path fill="#228789" d="M0 388h500v362H0Z"/>
+<path fill="#ffe6aa" d="M275 390h3l-16 3h-65Z"/>
+<path fill="#ffe6aa" d="M253 396h66l-16 3h-65Z"/>
+<path fill="#ffe6aa" d="M298 402h19l-16 3h-65Z"/>
+<path fill="#ffe6aa" d="M301 408h90l-16 3h-65Z"/>
+<path fill="#ffe6aa" d="M278 414h45l-16 3h-65Z"/>
+<path fill="#ffe6aa" d="M261 420h34l-16 3h-65Z"/>
+<path fill="#ffe6aa" d="M296 426h6l-16 3h-65Z"/>
+<path fill="#ffe6aa" d="M317 432h47l-16 3h-65Z"/>
+<path fill="#ffe6aa" d="M301 438h103l-16 3h-65Z"/>
+<path fill="#ffe6aa" d="M308 444h35l-16 3h-65Z"/>
+<path fill="#ffe6aa" d="M304 450h75l-16 3h-65Z"/>
+<path fill="#ffe6aa" d="M311 456h87l-16 3h-65Z"/>
+<path fill="#ffe6aa" d="M294 462h37l-16 3h-65Z"/>
+<path fill="#ffe6aa" d="M302 468h6l-16 3h-65Z"/>
+<path fill="#ffe6aa" d="M266 474h18l-16 3h-65Z"/>
+<path fill="#ffe6aa" d="M258 480h48l-16 3h-65Z"/>
+<path fill="#ffe6aa" d="M301 486h39l-16 3h-65Z"/>
+<path fill="#ffe6aa" d="M300 492h71l-16 3h-65Z"/>
+<path fill="#0b505c" d="M0 412q135 47 270 45t230-24v317H0Z"/>
+<path d="M0 462q164 23 290 26t210-21" fill="none" stroke="#8dc7aa" stroke-width="5"/>
+<path fill="#082e39" d="M0 605q114-94 243-60t257-45v250H0Z"/>
+<g transform="translate(176 478) rotate(-4)"><path fill="#fef3c6" d="M0 0h106l-15 10H13ZM53-7V-115L4-9zm6-3 32-4-32-78Z"/><path stroke="#082e39" stroke-width="3" d="M56 2v-125"/></g>
+<path fill="none" stroke="#133e47" stroke-width="4" d="M120 234q19-8 34 8 7-18 26-17m-98 38q14-6 26 6 6-17 22-15"/>
+<text x="250" y="132" text-anchor="middle" font-size="117" fill="#063741" textLength="380" lengthAdjust="spacingAndGlyphs" font-family="Arial, sans-serif" font-weight="bold" style="font-family:Georgia,serif">MARÉ</text>
+<text x="250" y="217" text-anchor="middle" font-size="112" fill="#063741" textLength="349" lengthAdjust="spacingAndGlyphs" font-family="Arial, sans-serif" font-weight="bold" style="font-family:Georgia,serif">ALTA</text>
+<text x="250" y="685" text-anchor="middle" font-size="15" fill="#ffe0a2" textLength="320" lengthAdjust="spacingAndGlyphs" font-family="Arial, sans-serif" font-weight="bold" letter-spacing="4">INÊS ALVES  •  CLARA MOTTA</text>
+<path filter="url(#grain)" opacity=".19" d="M0 0H500V750H0Z"/>
+</svg>

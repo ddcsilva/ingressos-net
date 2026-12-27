@@ -1,0 +1,38 @@
+@model FilmeForm
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Novo filme" : "Editar filme";
+}
+<div class="editor">
+    <h1>@ViewData["Title"]</h1>
+    <form class="campos" method="post" asp-action="@(Model.Id == 0 ? "Criar" : "Editar")" asp-route-id="@(Model.Id == 0 ? null : Model.Id)">
+        <div asp-validation-summary="All" role="alert"></div>
+        <label>Título<input asp-for="Nome" required maxlength="120" /></label>
+        <label>Sinopse<textarea asp-for="Sinopse" rows="3" maxlength="2000" required></textarea></label>
+        <label>Cartaz (opcional)<input asp-for="UrlDaImagem" placeholder="https://" /></label>
+        <div class="par">
+            <label>Categoria<select asp-for="Categoria">
+                @foreach (var categoria in Enum.GetValues<ECategoriaFilme>())
+                {
+                    <option value="@((int)categoria)">@categoria.Titulo()</option>
+                }
+            </select></label>
+            <label>Preço (R$)<input asp-for="Preco" inputmode="decimal" placeholder="25,00" required /></label>
+        </div>
+        <div class="par">
+            <label>Estreia<input type="date" asp-for="Inicio" asp-format="{0:yyyy-MM-dd}" required /></label>
+            <label>Encerramento<input type="date" asp-for="Fim" asp-format="{0:yyyy-MM-dd}" required /></label>
+        </div>
+        <div class="par">
+            <label>Cinema<select asp-for="CinemaId" asp-items="Model.Cinemas" required><option value="">Selecione</option></select></label>
+            <label>Produção<select asp-for="ProdutorId" asp-items="Model.Produtores" required><option value="">Selecione</option></select></label>
+        </div>
+        <fieldset>
+            <legend>Elenco</legend>
+            @foreach (var ator in Model.Atores)
+            {
+                <label><input type="checkbox" name="Elenco" value="@ator.Id" checked="@Model.Elenco.Contains(ator.Id)" /> @ator.NomeCompleto</label>
+            }
+        </fieldset>
+        <partial name="_Salvar" />
+    </form>
+</div>

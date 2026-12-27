@@ -1,38 +1,44 @@
-using eTickets.Data;
-using IngressosNet.Data;
 using IngressosNet.Services;
-using IngressosNet.Services.Interfaces;
+using System.Globalization;
+using IngressosNet.Data;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<IngressosNetContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("IngressosNetConnection")));
-
-builder.Services.AddScoped<IAtorService, AtorService>();
-
-builder.Services.AddControllersWithViews();
+    options.UseSqlite(builder.Configuration.GetConnectionString("IngressosNetConnection")));
+builder.Services.AddScoped<Carrinho>();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options => options.Cookie.Name = ".IngressosNet.Carrinho");
+builder.Services.AddControllersWithViews(options =>
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 
 var app = builder.Build();
+var cultura = CultureInfo.GetCultureInfo("pt-BR");
+CultureInfo.DefaultThreadCurrentCulture = cultura;
+CultureInfo.DefaultThreadCurrentUICulture = cultura;
 
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
+    app.UseExceptionHandler("/Erro");
     app.UseHsts();
+    app.UseHttpsRedirection();
 }
 
-app.UseHttpsRedirection();
+app.UseStatusCodePagesWithReExecute("/Erro/{0}");
 app.UseStaticFiles();
-
 app.UseRouting();
+app.UseSession();
+app.MapControllerRoute("default", "{controller=Filmes}/{action=Index}/{id?}");
 
-app.UseAuthorization();
-
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
-
-// Seed Database
-AppDbInitializer.Seed(app);
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<IngressosNetContext>();
+    await db.Database.MigrateAsync();
+    await AppDbInitializer.SeedAsync(db);
+}
 
 app.Run();
+
+public partial class Program;

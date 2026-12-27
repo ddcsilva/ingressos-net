@@ -1,0 +1,25 @@
+@model Ficha
+@{
+    var pagina = ViewContext.RouteData.Values["controller"]?.ToString();
+    ViewData["Title"] = Model.Nome;
+}
+<a asp-action="Index">‹ @pagina</a>
+<div class="perfil">
+    @if (Model.FotoDoPerfil != null)
+    {
+        <img src="@Model.FotoDoPerfil" alt="" data-fallback="/ingresso.svg" />
+    }
+    <div><h1>@Model.Nome</h1><p>@Model.Descricao</p></div>
+</div>
+<partial name="_Acoes" model="Model.Id" />
+<h2>Filmes vinculados</h2>
+@if (Model.Filmes.Count == 0)
+{
+    <p>Nenhum filme vinculado.</p>
+}
+@foreach (var filme in Model.Filmes)
+{
+    <a class="registro" asp-controller="Filmes" asp-action="Detalhes" asp-route-id="@filme.Id">
+        <strong>@filme.Nome</strong><small>@filme.Categoria.Titulo() ›</small>
+    </a>
+}

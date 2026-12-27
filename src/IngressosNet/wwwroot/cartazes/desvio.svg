@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="750" viewBox="0 0 500 750">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#190d17"/><stop offset="0.3333333333333333" stop-color="#a20c23"/><stop offset="0.6666666666666666" stop-color="#f63221"/><stop offset="1" stop-color="#f96a25"/></linearGradient>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H500V750H0Z"/>
+
+<circle cx="248" cy="376" r="168" fill="#ffab52"/>
+<path fill="#d02722" d="M0 267l117 128 92-37 98 64 77-55 116-113v319H0Z"/>
+<path fill="#830d21" d="M0 313l91 114 65-9 89 52 130-51 125-125v319H0Z"/>
+<path fill="#210e1e" d="M0 354l224 115 35 4 241-63v340H0Z"/>
+<path fill="#210e1e" transform="translate(0 400)" d="M0 -123l-17 103h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(17 404)" d="M0 -214l-17 194h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(34 409)" d="M0 -120l-17 100h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(51 414)" d="M0 -56l-17 36h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(68 419)" d="M0 -54l-17 34h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(85 423)" d="M0 -56l-17 36h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(102 428)" d="M0 -57l-17 37h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(119 433)" d="M0 -105l-17 85h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(136 438)" d="M0 -85l-17 65h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(153 442)" d="M0 -52l-17 32h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(170 447)" d="M0 -56l-17 36h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(187 452)" d="M0 -35l-17 15h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(204 457)" d="M0 -47l-17 27h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(221 461)" d="M0 -26l-17 6h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(238 466)" d="M0 -14l-17 -6h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(255 468)" d="M0 -14l-17 -6h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(272 463)" d="M0 -27l-17 7h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(289 459)" d="M0 -25l-17 5h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(306 454)" d="M0 -54l-17 34h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(323 449)" d="M0 -66l-17 46h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(340 444)" d="M0 -30l-17 10h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(357 440)" d="M0 -40l-17 20h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(374 435)" d="M0 -79l-17 59h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(391 430)" d="M0 -65l-17 45h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(408 425)" d="M0 -149l-17 129h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(425 421)" d="M0 -67l-17 47h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(442 416)" d="M0 -88l-17 68h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(459 411)" d="M0 -158l-17 138h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(476 406)" d="M0 -144l-17 124h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(493 401)" d="M0 -60l-17 40h9L-22 10h44L8-20h10Z"/>
+<path fill="#210e1e" transform="translate(510 397)" d="M0 -98l-17 78h9L-22 10h44L8-20h10Z"/>
+<path fill="#ea3826" d="M231 470c268 31-260 36 29 75s78 95-41 205H0c52-122 507-127 192-194s240-46 39-86Z"/>
+<path fill="none" stroke="#ffbf55" stroke-dasharray="25 18" stroke-width="5" d="M71 750c106-118 441-139 156-199"/>
+<path fill="#170b14" d="M262 564l8-23 8-17q37-6 67 0l8 18 5 24h-17v-7h-63v7Z"/>
+<path stroke="#ffd77d" stroke-width="6" d="M271 547h17m41 0h17"/>
+<text x="250" y="178" text-anchor="middle" font-size="154" fill="#ffe9b2" textLength="433" lengthAdjust="spacingAndGlyphs" font-family="Arial, sans-serif" font-weight="bold" style="font-style:italic">DESVIO</text>
+<text x="250" y="64" text-anchor="middle" font-size="16" fill="#ffc7a0" textLength="300" lengthAdjust="spacingAndGlyphs" font-family="Arial, sans-serif" font-weight="bold" letter-spacing="4">LINO SÁ  •  LUIZ PRADO</text>
+<path filter="url(#grain)" opacity=".19" d="M0 0H500V750H0Z"/>
+</svg>
