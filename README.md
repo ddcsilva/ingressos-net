@@ -1,70 +1,50 @@
 # IngressosNet
 
-IngressosNet é um aplicativo de comércio eletrônico desenvolvido com ASP.NET MVC (.NET 8). Este projeto demonstra a utilização do padrão de design MVC para separar as preocupações de interface de usuário (view), dados (model) e lógica de aplicação (controller), facilitando a manutenção e a escalabilidade.
+Catálogo de cinema em ASP.NET Core MVC. Você pode consultar a programação, explorar o elenco de um filme e simular a compra de ingressos. Os cadastros de filmes, cinemas, atores e produtores também podem ser editados pela interface.
 
-## Funcionalidades
+![Programação do IngressosNet com quatro filmes em cartaz, cinemas e preços em reais](docs/programacao.jpg)
 
-- **Gerenciamento de Filmes e Cinemas**: Adicione, edite e remova filmes e cinemas.
-- **Integração com Banco de Dados**: Utilização do Entity Framework para interação com um banco de dados SQL.
-- **Autenticação e Autorização**: Implementação de autenticação baseada em cookies e autorização baseada em papéis.
-- **Serviços e Repositórios Genéricos**: Criação de serviços e repositórios genéricos para operações comuns de CRUD.
-- **Renderização Dinâmica de Conteúdo**: Uso de ViewComponents para renderização dinâmica de conteúdo.
-- **Pagamentos Online**: Integração com o PayPal para processar pagamentos online.
-- **Validação e Vinculação de Modelos**: Implementação de vinculação de modelos e validação de dados.
+## Como executar
 
-## Tecnologias Utilizadas
+Instale o [SDK do .NET 10](https://dotnet.microsoft.com/pt-br/download/dotnet/10.0) e o Git. No terminal, execute os comandos abaixo.
 
-- **ASP.NET MVC**: Framework principal para desenvolvimento do aplicativo.
-- **Entity Framework**: Ferramenta para mapeamento objeto-relacional (ORM) e migrações de banco de dados.
-- **SQL Server**: Banco de dados utilizado para armazenamento dos dados.
-- **Bootstrap**: Biblioteca para criação de interfaces responsivas.
-- **PayPal SDK**: Integração para pagamentos online.
-- **Autenticação e Autorização**: Implementação de autenticação baseada em cookies e autorização baseada em papéis.
+```sh
+git clone https://github.com/ddcsilva/IngressosNet.git
+cd IngressosNet
+dotnet run --project src/IngressosNet
+```
 
-## Funcionalidades em Detalhes
+Abra [localhost:5216](http://localhost:5216). Na primeira execução, o Entity Framework Core aplica as migrações e cria o arquivo SQLite `src/IngressosNet/ingressos.db` com oito filmes fictícios. As datas de exibição são calculadas a partir desse primeiro acesso. Os dados ficam salvos entre execuções.
 
-- **Modelos vs ViewModels**: Separação clara entre os dados da aplicação e os dados apresentados na interface do usuário.
-- **Views vs PartialViews**: Uso de Views e PartialViews para criação de interfaces modulares e reutilizáveis.
-- **Configuração do SQL Server com Entity Framework**: Configuração e utilização do Entity Framework para interação com o banco de dados SQL.
-- **Migrações do Entity Framework**: Atualização do esquema do banco de dados utilizando migrações do Entity Framework.
-- **Operações CRUD**: Adição, obtenção, atualização e exclusão de dados no banco de dados SQL utilizando o Entity Framework.
-- **Trabalho com Dados Relacionais e Não-Relacionais**: Manipulação de dados relacionais e não-relacionais.
-- **Injeção de Dependência**: Implementação de injeção de dependência e seus principais tempos de vida.
-- **Serviços/Repositorios Estáticos e Genéricos**: Criação de serviços e repositórios genéricos para tarefas comuns.
-- **Vinculação e Validação de Modelos**: Implementação de vinculação de modelos e validação de dados.
-- **Roteamento**: Configuração e gerenciamento de rotas no ASP.NET MVC.
-- **Autenticação e Autorização**: Implementação de autenticação baseada em cookies e autorização baseada em papéis.
-- **Renderização Dinâmica com ViewComponents**: Uso de ViewComponents para renderização dinâmica de conteúdo.
-- **Pagamentos Online com PayPal SDK**: Integração com PayPal para processar pagamentos online.
+## Experimente
 
-## Instalação e Execução
+1. Busque `orbita` para encontrar **Órbita**. A busca ignora diferenças de acentuação e de maiúsculas.
+2. Abra o filme, consulte o elenco e adicione um ingresso ao carrinho. Aumente a quantidade para dois e confira o total de **R$ 64,00**.
+3. Clique em **Simular compra**. A aplicação confirma o total e esvazia o carrinho da sessão.
+4. Em **Novo filme**, escolha o cinema, a produção e o elenco. O período de exibição determina se o filme aparece em **Em cartaz**, **Em breve** ou **Encerrados**.
 
-1. Clone o repositório:
-   ```sh
-   git clone https://github.com/etrupja/complete-ecommerce-aspnet-mvc-application.git
-2. Navegue até o diretório do projeto:
-   ```sh
-   cd complete-ecommerce-aspnet-mvc-application
-3. Restaure as dependências do projeto:
-   ```sh
-   dotnet restore
-4. Atualize o banco de dados:
-   ```sh
-   dotnet ef database update
-5. Execute o aplicativo:
-   ```sh
-   dotnet run
+Esta é uma demonstração local com cadastros abertos, sem autenticação, pagamento ou reserva de assentos. O carrinho fica na memória do servidor e expira com a sessão. Nenhum ingresso real é emitido.
 
-## Contato
+## Decisões de implementação
 
-Se você tiver alguma dúvida ou sugestão, sinta-se à vontade para entrar em contato:
+- **ASP.NET Core MVC e Razor** renderizam as páginas em português. Os formulários usam validação no servidor e proteção antifalsificação.
+- **Entity Framework Core e SQLite** mantêm os relacionamentos entre filmes, cinemas e produtores. A tabela de associação `AtoresFilmes` permite que cada ator participe de vários filmes. Para remover um cadastro vinculado, primeiro altere os filmes correspondentes.
+- **Carrinho por sessão** com limite de dez ingressos por filme. O servidor consulta os preços e confere a disponibilidade antes de concluir a simulação.
 
-[E-mail](danilo.silva@msn.com)
+## Testes
 
-[LinkedIn](https://www.linkedin.com/in/ddcsilva/)
+Na raiz do repositório, execute a suíte com xUnit.
 
----
+```sh
+dotnet test src/IngressosNet.sln
+```
 
-Este projeto faz parte do meu portfólio pessoal, demonstrando minhas habilidades em desenvolvimento de aplicações web com ASP.NET MVC e outras tecnologias. Fique à vontade para explorar o código e utilizá-lo como referência para seus próprios projetos.
+Os [testes de integração](src/IngressosNet.Tests/AplicacaoTests.cs) iniciam a aplicação com `WebApplicationFactory` e bancos SQLite temporários. Eles cobrem filtros, busca, cadastros, vínculos, validação de datas, proteção dos formulários e isolamento do carrinho por sessão.
 
+## Origem
 
+Projeto de estudo de [Danilo Silva](https://www.linkedin.com/in/ddcsilva/) iniciado em junho de 2024, baseado no [eTickets](https://github.com/etrupja/complete-ecommerce-aspnet-mvc-application), do curso [ASP.NET Core MVC | Build a Complete eCommerce App](https://www.udemy.com/course/complete-ecommerce-aspnet-mvc-application/) de Ervis Trupja.
+
+A [versão de 2024](https://github.com/ddcsilva/IngressosNet/tree/73b3bef) usava .NET 8 e SQL Server LocalDB. A revisão para portfólio atualizou a aplicação para .NET 10 e SQLite, completou os cadastros e acrescentou a simulação de compra, os cartazes em SVG e os testes automatizados.
+
+As fontes [DM Sans](src/IngressosNet/wwwroot/fonts/DM-Sans-LICENSE.txt) e [Barlow Condensed](src/IngressosNet/wwwroot/fonts/Barlow-LICENSE.txt) acompanham o projeto com suas licenças.
